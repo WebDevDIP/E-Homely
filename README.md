@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🏠 E-Homely — Online Food Ordering System
 
 A **Django-based food ordering web application** built for a home-style canteen / mess. Customers browse a meal-wise menu, add dishes to a cart, pay the full amount online via **Razorpay**, and receive a **4-digit token number** to collect their order at the counter. Staff manage order status through a dedicated kitchen dashboard.
@@ -189,3 +190,6 @@ Customer browses menu
 ## 📄 License
 
 This project is for personal / educational use. Feel free to adapt it for your own canteen or mess.
+=======
+# E-Homely
+>>>>>>> 5418956a0aaaa13539e8c80e0004e07463ce9464
