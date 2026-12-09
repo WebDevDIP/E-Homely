@@ -71,7 +71,11 @@ class Command(BaseCommand):
                 self.stdout.write(f'Would attach: {f.name} -> {names}')
             else:
                 dest_dir.mkdir(parents=True, exist_ok=True)
-                shutil.copy(f, dest_dir / f.name)   # copy the file once
+                destination = dest_dir / f.name
+                # When syncing directly from media/dishes, source and destination
+                # are the same file; do not ask shutil to copy a file onto itself.
+                if f.resolve() != destination.resolve():
+                    shutil.copy2(f, destination)  # copy the file once
                 for dish in dishes:                 # link it to every matching dish
                     dish.image = f'dishes/{f.name}'
                     dish.save(update_fields=['image'])
