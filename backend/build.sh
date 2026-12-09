@@ -3,3 +3,4 @@ set -o errexit
 pip install -r requirements.txt
 python manage.py collectstatic --no-input --ignore="*.html"
 python manage.py migrate
+python manage.py attach_dish_images
