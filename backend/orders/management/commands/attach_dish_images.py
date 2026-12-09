@@ -1,5 +1,5 @@
 """
-Attach images from the assets folder to dishes whose names match the file names.
+Attach committed media images to dishes whose names match the file names.
 
 One image file is attached to EVERY dish with a matching name, so a dish served
 at breakfast and dinner (two rows) can share the same picture.
@@ -29,12 +29,12 @@ def match_key(text):
 
 
 class Command(BaseCommand):
-    help = 'Attach images from the assets folder to dishes whose names match the file names.'
+    help = 'Attach committed media images to dishes whose names match the file names.'
 
     def add_arguments(self, parser):
         parser.add_argument(
             '--source', default=None,
-            help='Folder containing the images (default: <project root>/assets)',
+            help='Folder containing the images (default: <project root>/media/dishes)',
         )
         parser.add_argument(
             '--dry-run', action='store_true',
@@ -42,7 +42,7 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
-        source = Path(options['source']) if options['source'] else Path(settings.PROJECT_ROOT) / 'assets'
+        source = Path(options['source']) if options['source'] else Path(settings.MEDIA_ROOT) / 'dishes'
         if not source.is_dir():
             raise CommandError(f'Folder not found: {source}')
 
