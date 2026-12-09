@@ -37,6 +37,16 @@ if RENDER_HOST:
     # either way.
     CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_HOST}')
 
+# ---------------------------------------------------------------------------
+# Cloudinary (permanent storage for dish photos uploaded in the admin).
+# Only switched on when all three variables are set, so local development
+# keeps working without them.
+# ---------------------------------------------------------------------------
+CLOUDINARY_CLOUD_NAME = os.environ.get('CLOUDINARY_CLOUD_NAME', '')
+CLOUDINARY_API_KEY = os.environ.get('CLOUDINARY_API_KEY', '')
+CLOUDINARY_API_SECRET = os.environ.get('CLOUDINARY_API_SECRET', '')
+USE_CLOUDINARY = bool(CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET)
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -46,6 +56,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'orders',
 ]
+if USE_CLOUDINARY:
+    INSTALLED_APPS += ['cloudinary_storage', 'cloudinary']
 TIME_ZONE = 'Asia/Kolkata'
 
 MIDDLEWARE = [
@@ -100,7 +112,11 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [FRONTEND_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STORAGES = {
-    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'default': {
+        # Dish photos: Cloudinary when configured, otherwise the local media folder.
+        'BACKEND': ('cloudinary_storage.storage.MediaCloudinaryStorage' if USE_CLOUDINARY
+                    else 'django.core.files.storage.FileSystemStorage'),
+    },
     'staticfiles': {
         # Compressed + hashed file names in production; plain storage in debug
         # so you don't need to run collectstatic while developing.
@@ -108,6 +124,12 @@ STORAGES = {
                     else 'whitenoise.storage.CompressedManifestStaticFilesStorage'),
     },
 }
+if USE_CLOUDINARY:
+    CLOUDINARY_STORAGE = {
+        'CLOUD_NAME': CLOUDINARY_CLOUD_NAME,
+        'API_KEY': CLOUDINARY_API_KEY,
+        'API_SECRET': CLOUDINARY_API_SECRET,
+    }
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Tokens never expire, so keep the browser session (which remembers the
