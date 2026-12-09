@@ -114,7 +114,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STORAGES = {
     'default': {
         # Dish photos: Cloudinary when configured, otherwise the local media folder.
-        'BACKEND': ('cloudinary_storage.storage.MediaCloudinaryStorage' if USE_CLOUDINARY
+        'BACKEND': ('orders.storage.HybridMediaCloudinaryStorage' if USE_CLOUDINARY
                     else 'django.core.files.storage.FileSystemStorage'),
     },
     'staticfiles': {
